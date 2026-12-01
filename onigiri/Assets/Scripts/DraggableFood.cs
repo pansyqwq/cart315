@@ -9,7 +9,8 @@ public enum IngredientType
 {
     Topping,
     Miso,
-    SoySauce
+    SoySauce,
+    ExtraRice
 }
 
 // These three interfaces allow Unity to detect

@@ -32,6 +32,30 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
     // 2 = Soy sauce rice
     private int seasoningLevel = 0;
 
+    [Header("Rice Growth Settings")]
+
+    // Maximum number of times extra rice can be added.
+    public int maxRiceAdditions = 4;
+
+    // Increase by 10% of the original size each time.
+    public float riceGrowthAmount = 0.1f;
+
+    // Keep track of how many times rice has been added.
+    private int riceCount = 0;
+
+    // Remember the original scale of the rice.
+    private Vector3 originalRiceScale;
+
+
+    private void Start()
+    {
+        if (riceRenderer != null)
+        {
+            originalRiceScale =
+                riceRenderer.transform.localScale;//remember the original rice size
+        }
+    }
+
 
 
 
@@ -89,8 +113,48 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
                 // Regular ingredients create food icons.
                 AddTopping(ingredient, eventData);
                 break;
+
+            case IngredientType.ExtraRice:
+                //increase the rice size
+                AddRice();
+                break;
         }
     }
+
+    private void AddRice()
+    {
+        // Stop if the rice renderer is missing.
+        if (riceRenderer == null)
+            return;
+
+        // Stop if exceeding the maximum amount of extra rice.
+        if (riceCount >= maxRiceAdditions)
+        {
+            Debug.Log("Maximum rice size reached!");
+            return;
+        }
+
+        // Increase the rice counter by one.
+        riceCount++;
+
+        // Calculate the new scale multiplier.
+        // 1.0 = original size
+        // 1.1 = 110% of original size
+        // 1.2 = 120% of original size
+        float scaleMultiplier =
+            1f + riceCount * riceGrowthAmount;
+
+        // Only increase the X and Y scale of the rice.
+        // Keep the original Z scale unchanged.
+        riceRenderer.transform.localScale = new Vector3(
+            originalRiceScale.x * scaleMultiplier,
+            originalRiceScale.y * scaleMultiplier,
+            originalRiceScale.z
+        );
+
+        Debug.Log("Rice added: " + riceCount);
+    }
+
 
     private void ApplySeasoning(int newLevel)
     {

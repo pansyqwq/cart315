@@ -1524,6 +1524,7 @@ GameObject:
   - component: {fileID: 507628089}
   - component: {fileID: 507628088}
   - component: {fileID: 507628091}
+  - component: {fileID: 507628092}
   m_Layer: 5
   m_Name: rice
   m_TagString: Untagged
@@ -1649,6 +1650,21 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &507628092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507628086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 1747497355}
+  dragSize: 100
+  ingredientType: 3
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3452,6 +3468,8 @@ MonoBehaviour:
   ricePlain: {fileID: 9098958672307576883, guid: e9ac97d2869974294a20986ee5dcdb58, type: 3}
   riceMiso: {fileID: -5466182366652560192, guid: 0a88342bf64ba4741b44791d9bd1ee93, type: 3}
   riceSoy: {fileID: 2499551318285915122, guid: 111a626c67fd245bda89d8d7f4047031, type: 3}
+  maxRiceAdditions: 4
+  riceGrowthAmount: 0.1
 --- !u!114 &1214350017
 MonoBehaviour:
   m_ObjectHideFlags: 0
