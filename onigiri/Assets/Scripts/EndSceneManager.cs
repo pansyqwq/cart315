@@ -18,6 +18,7 @@ public class EndSceneManager : MonoBehaviour
 
     public GameObject onigiriWrap;// the onigiri wrap
 	public GameObject halo;//the halo
+    public GameObject endButton;
 
 
     [Header("Objects to Hide")]
@@ -63,6 +64,10 @@ public class EndSceneManager : MonoBehaviour
         if (halo != null)
         {
             halo.SetActive(true);//make the halo visible
+        }
+        if (endButton != null)
+        {
+            endButton.SetActive(true);//make the endbutton visible
         }
         // Start the movement and scaling animation.
         StartCoroutine(AnimateOnigiri());
