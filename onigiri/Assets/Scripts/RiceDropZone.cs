@@ -13,6 +13,10 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
 
     // The size of each ingredient after placement.
     public float ingredientSize = 60f;
+    public PolygonCollider2D riceCollider;//collider of the rice
+
+    // The camera rendering the 2D game world.
+    public Camera mainCamera;
 
 
     // Automatically called when the player releases
@@ -31,6 +35,22 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
         // If the dragged object is not an ingredient,
         // stop running this function.
         if (ingredient == null) return;
+
+        if (riceCollider == null || mainCamera == null)
+            return;
+
+        // Convert the mouse position from screen space
+        // into the 2D game world's coordinates.
+        Vector2 worldPosition =
+            mainCamera.ScreenToWorldPoint(eventData.position);
+
+        // Check whether the mouse is inside the rice collider.
+        // If it is outside, cancel the placement.
+        if (!riceCollider.OverlapPoint(worldPosition))
+        {
+            Debug.Log("Ingredient must be placed on the rice!");
+            return;
+        }
 
         // Ask the DraggableIngredient script
         // to return its food sprite.
