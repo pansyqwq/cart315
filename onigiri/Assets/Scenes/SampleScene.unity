@@ -1221,6 +1221,7 @@ MonoBehaviour:
   foodImage: {fileID: 1411831956}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 3ff776858f59b4a4fa3a27045f71125d, type: 3}
 --- !u!1 &237920860
 GameObject:
   m_ObjectHideFlags: 0
@@ -1682,6 +1683,7 @@ MonoBehaviour:
   foodImage: {fileID: 211079678}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 0c0a78e8767d242f8a4fe98c478a22e4, type: 3}
 --- !u!1 &470355810
 GameObject:
   m_ObjectHideFlags: 0
@@ -1836,6 +1838,7 @@ MonoBehaviour:
   foodImage: {fileID: 362318251}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: ce191d74c733f4af7992e885069413f0, type: 3}
 --- !u!1 &507628086
 GameObject:
   m_ObjectHideFlags: 0
@@ -1990,6 +1993,7 @@ MonoBehaviour:
   foodImage: {fileID: 1747497355}
   dragSize: 100
   ingredientType: 3
+  dropSound: {fileID: 8300000, guid: 3ff776858f59b4a4fa3a27045f71125d, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2504,6 +2508,7 @@ MonoBehaviour:
   foodImage: {fileID: 1330570166}
   dragSize: 100
   ingredientType: 1
+  dropSound: {fileID: 8300000, guid: ce191d74c733f4af7992e885069413f0, type: 3}
 --- !u!1 &729042300
 GameObject:
   m_ObjectHideFlags: 0
@@ -2658,6 +2663,7 @@ MonoBehaviour:
   foodImage: {fileID: 1473583920}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: ce191d74c733f4af7992e885069413f0, type: 3}
 --- !u!1 &780672716
 GameObject:
   m_ObjectHideFlags: 0
@@ -2812,6 +2818,7 @@ MonoBehaviour:
   foodImage: {fileID: 2026432406}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 2d2c021a569804959bf2f8f28059a84d, type: 3}
 --- !u!1 &856461601
 GameObject:
   m_ObjectHideFlags: 0
@@ -3534,6 +3541,7 @@ MonoBehaviour:
   foodImage: {fileID: 155428550}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 8e13b0f9b7a5e4cf288b12415f3b2abb, type: 3}
 --- !u!1 &1114376199
 GameObject:
   m_ObjectHideFlags: 0
@@ -3822,6 +3830,7 @@ MonoBehaviour:
   foodImage: {fileID: 864642690}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 2d2c021a569804959bf2f8f28059a84d, type: 3}
 --- !u!1 &1195819712
 GameObject:
   m_ObjectHideFlags: 0
@@ -4062,6 +4071,7 @@ GameObject:
   - component: {fileID: 1214350018}
   - component: {fileID: 1214350017}
   - component: {fileID: 1214350016}
+  - component: {fileID: 1214350019}
   m_Layer: 5
   m_Name: RiceDropZone
   m_TagString: Untagged
@@ -4109,6 +4119,7 @@ MonoBehaviour:
   ricePlain: {fileID: 9098958672307576883, guid: e9ac97d2869974294a20986ee5dcdb58, type: 3}
   riceMiso: {fileID: -4455162020729690156, guid: 971bfaa4bb09d42369364560d06977ce, type: 3}
   riceSoy: {fileID: -8658572181740413548, guid: aa5193ba3796949dd8a8bdbb245e860c, type: 3}
+  dropAudioSource: {fileID: 1214350019}
   mayoObject: {fileID: 1200733765}
   maxRiceAdditions: 4
   riceGrowthAmount: 0.1
@@ -4150,6 +4161,103 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214350014}
   m_CullTransparentMesh: 1
+--- !u!82 &1214350019
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214350014}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1245612816
 GameObject:
   m_ObjectHideFlags: 0
@@ -5077,6 +5185,7 @@ MonoBehaviour:
   foodImage: {fileID: 1783599867}
   dragSize: 100
   ingredientType: 2
+  dropSound: {fileID: 8300000, guid: 0c0a78e8767d242f8a4fe98c478a22e4, type: 3}
 --- !u!1 &1606400139
 GameObject:
   m_ObjectHideFlags: 0
@@ -5945,6 +6054,7 @@ MonoBehaviour:
   foodImage: {fileID: 383374820}
   dragSize: 100
   ingredientType: 4
+  dropSound: {fileID: 8300000, guid: 0c0a78e8767d242f8a4fe98c478a22e4, type: 3}
 --- !u!114 &1896333700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6746,6 +6856,7 @@ MonoBehaviour:
   foodImage: {fileID: 1865529754}
   dragSize: 100
   ingredientType: 0
+  dropSound: {fileID: 8300000, guid: 3ff776858f59b4a4fa3a27045f71125d, type: 3}
 --- !u!1 &2026432404
 GameObject:
   m_ObjectHideFlags: 0

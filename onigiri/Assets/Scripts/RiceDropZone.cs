@@ -26,6 +26,7 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
     public Sprite riceMiso;
     public Sprite riceSoy;
 
+    public AudioSource dropAudioSource;//audio source
 
     public GameObject mayoObject;//mayo game object
 
@@ -95,6 +96,10 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
             return;
         }
 
+        if (dropAudioSource != null && ingredient.dropSound != null)
+        {
+            dropAudioSource.PlayOneShot(ingredient.dropSound);//trigger sound, playOneShot allows multiple sound effects to overlap
+        }
 
         // Different ingredients trigger different functions.
         switch (ingredient.ingredientType)

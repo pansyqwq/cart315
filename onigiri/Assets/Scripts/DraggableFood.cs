@@ -14,6 +14,8 @@ public enum IngredientType
     Mayo
 }
 
+
+
 // These three interfaces allow Unity to detect
 // when the player starts, continues, and ends dragging.
 public class DraggableIngredient : MonoBehaviour,
@@ -34,7 +36,7 @@ public class DraggableIngredient : MonoBehaviour,
     // Determines how this ingredient behaves when dropped.
     public IngredientType ingredientType = IngredientType.Topping;
 
-
+    public AudioClip dropSound;
 
 
     private void Awake()
