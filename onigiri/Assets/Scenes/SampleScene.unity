@@ -526,7 +526,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.45, y: 0.04, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -694,6 +694,7 @@ GameObject:
   - component: {fileID: 217483411}
   - component: {fileID: 217483410}
   - component: {fileID: 217483413}
+  - component: {fileID: 217483414}
   m_Layer: 5
   m_Name: tomato
   m_TagString: Untagged
@@ -819,6 +820,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &217483414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217483408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 1411831956}
+  dragSize: 100
 --- !u!1 &362318249
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,6 +922,7 @@ GameObject:
   - component: {fileID: 398949309}
   - component: {fileID: 398949308}
   - component: {fileID: 398949311}
+  - component: {fileID: 398949312}
   m_Layer: 5
   m_Name: chicken
   m_TagString: Untagged
@@ -1032,6 +1048,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &398949312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398949306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 211079678}
+  dragSize: 100
 --- !u!1 &470355810
 GameObject:
   m_ObjectHideFlags: 0
@@ -1045,6 +1075,7 @@ GameObject:
   - component: {fileID: 470355813}
   - component: {fileID: 470355812}
   - component: {fileID: 470355815}
+  - component: {fileID: 470355816}
   m_Layer: 5
   m_Name: shitake
   m_TagString: Untagged
@@ -1170,6 +1201,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &470355816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470355810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 362318251}
+  dragSize: 100
 --- !u!1 &507628086
 GameObject:
   m_ObjectHideFlags: 0
@@ -1681,6 +1726,7 @@ GameObject:
   - component: {fileID: 673313231}
   - component: {fileID: 673313230}
   - component: {fileID: 673313233}
+  - component: {fileID: 673313234}
   m_Layer: 5
   m_Name: miso
   m_TagString: Untagged
@@ -1806,6 +1852,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &673313234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673313228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 1330570166}
+  dragSize: 100
 --- !u!1 &729042300
 GameObject:
   m_ObjectHideFlags: 0
@@ -1972,6 +2032,7 @@ GameObject:
   - component: {fileID: 780672719}
   - component: {fileID: 780672718}
   - component: {fileID: 780672721}
+  - component: {fileID: 780672722}
   m_Layer: 5
   m_Name: egg
   m_TagString: Untagged
@@ -2097,6 +2158,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &780672722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780672716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 2026432406}
+  dragSize: 100
 --- !u!1 &856461601
 GameObject:
   m_ObjectHideFlags: 0
@@ -2587,6 +2662,7 @@ GameObject:
   - component: {fileID: 1007568945}
   - component: {fileID: 1007568944}
   - component: {fileID: 1007568947}
+  - component: {fileID: 1007568948}
   m_Layer: 5
   m_Name: tuna
   m_TagString: Untagged
@@ -2712,6 +2788,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &1007568948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007568942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 155428550}
+  dragSize: 100
 --- !u!1 &1117105848
 GameObject:
   m_ObjectHideFlags: 0
@@ -2725,6 +2815,7 @@ GameObject:
   - component: {fileID: 1117105851}
   - component: {fileID: 1117105850}
   - component: {fileID: 1117105853}
+  - component: {fileID: 1117105854}
   m_Layer: 5
   m_Name: Salmon
   m_TagString: Untagged
@@ -2850,6 +2941,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &1117105854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117105848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 864642690}
+  dragSize: 100
 --- !u!1 &1195819712
 GameObject:
   m_ObjectHideFlags: 0
@@ -4016,7 +4121,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!224 &1817806150
 RectTransform:
@@ -4540,6 +4645,7 @@ GameObject:
   - component: {fileID: 2004468413}
   - component: {fileID: 2004468412}
   - component: {fileID: 2004468415}
+  - component: {fileID: 2004468416}
   m_Layer: 5
   m_Name: Seaweed
   m_TagString: Untagged
@@ -4665,6 +4771,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 15, y: -15}
   m_UseGraphicAlpha: 1
+--- !u!114 &2004468416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004468410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63eede7a452a24ca480263f8a90be367, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
+  foodImage: {fileID: 1865529754}
+  dragSize: 100
 --- !u!1 &2026432404
 GameObject:
   m_ObjectHideFlags: 0
