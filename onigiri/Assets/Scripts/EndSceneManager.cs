@@ -16,6 +16,9 @@ public class EndSceneManager : MonoBehaviour
     // The camera rendering the game.
     public Camera mainCamera;
 
+    public GameObject onigiriWrap;// the onigiri wrap
+	public GameObject halo;//the halo
+
 
     [Header("Objects to Hide")]
 
@@ -53,6 +56,14 @@ public class EndSceneManager : MonoBehaviour
         ingredientGrid.SetActive(false);
         doneButton.SetActive(false);
 
+        if (onigiriWrap != null)
+        {
+            onigiriWrap.SetActive(true);//make the onigiri wrap visible
+        }
+        if (halo != null)
+        {
+            halo.SetActive(true);//make the halo visible
+        }
         // Start the movement and scaling animation.
         StartCoroutine(AnimateOnigiri());
     }
