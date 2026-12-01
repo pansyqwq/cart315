@@ -26,6 +26,9 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
     public Sprite riceMiso;
     public Sprite riceSoy;
 
+
+    public GameObject mayoObject;//mayo game object
+
     // the current seasoning priority.
     // 0 = Plain rice
     // 1 = Miso rice
@@ -118,7 +121,21 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
                 //increase the rice size
                 AddRice();
                 break;
+
+            case IngredientType.Mayo:
+                AddMayo();//make mayo visible
+                break;
         }
+    }
+
+    private void AddMayo()
+    {
+        // Check if the mayo object has been assigned.
+        if (mayoObject == null)
+            return;
+
+        // Activate the existing mayo GameObject.
+        mayoObject.SetActive(true);
     }
 
     private void AddRice()

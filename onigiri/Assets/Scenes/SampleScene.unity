@@ -3500,7 +3500,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1200733766
 SpriteRenderer:
   serializedVersion: 2
@@ -3634,6 +3634,7 @@ MonoBehaviour:
   ricePlain: {fileID: 9098958672307576883, guid: e9ac97d2869974294a20986ee5dcdb58, type: 3}
   riceMiso: {fileID: -4455162020729690156, guid: 971bfaa4bb09d42369364560d06977ce, type: 3}
   riceSoy: {fileID: -8658572181740413548, guid: aa5193ba3796949dd8a8bdbb245e860c, type: 3}
+  mayoObject: {fileID: 1200733765}
   maxRiceAdditions: 4
   riceGrowthAmount: 0.1
 --- !u!114 &1214350017
@@ -4920,7 +4921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DraggableIngredient
   foodImage: {fileID: 383374820}
   dragSize: 100
-  ingredientType: 0
+  ingredientType: 4
 --- !u!114 &1896333700
 MonoBehaviour:
   m_ObjectHideFlags: 0
