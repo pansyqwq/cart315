@@ -18,6 +18,22 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
     // The camera rendering the 2D game world.
     public Camera mainCamera;
 
+    // The Sprite Renderer of the original rice.
+    public SpriteRenderer riceRenderer;
+
+    // Different versions of the rice sprite.
+    public Sprite ricePlain;
+    public Sprite riceMiso;
+    public Sprite riceSoy;
+
+    // the current seasoning priority.
+    // 0 = Plain rice
+    // 1 = Miso rice
+    // 2 = Soy sauce rice
+    private int seasoningLevel = 0;
+
+
+
 
     // Automatically called when the player releases
     // a draggable object over the RiceDropZone.
@@ -52,49 +68,107 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
             return;
         }
 
-        // Ask the DraggableIngredient script
-        // to return its food sprite.
+
+        // Different ingredients trigger different functions.
+        switch (ingredient.ingredientType)
+        {
+            case IngredientType.Miso:
+
+                // Miso has priority 1.
+                ApplySeasoning(1);
+                break;
+
+            case IngredientType.SoySauce:
+
+                // Soy sauce has priority 2.
+                ApplySeasoning(2);
+                break;
+
+            case IngredientType.Topping:
+
+                // Regular ingredients create food icons.
+                AddTopping(ingredient, eventData);
+                break;
+        }
+    }
+
+    private void ApplySeasoning(int newLevel)
+    {
+        // If the new seasoning has a lower or equal
+        // priority, stop the function.
+        // This prevents miso from replacing soy sauce.
+        if (newLevel <= seasoningLevel)
+            return;
+
+        // Make sure the rice renderer exists.
+        if (riceRenderer == null) return;
+
+        // Create a variable to store the new sprite.
+        Sprite newSprite = null;
+
+        // Choose the appropriate rice sprite.
+        if (newLevel == 1)
+        {
+            newSprite = riceMiso;
+        }
+        else if (newLevel == 2)
+        {
+            newSprite = riceSoy;
+        }
+
+        // Stop if no sprite has been assigned.
+        if (newSprite == null) return;
+
+        // Replace the sprite of the original rice.
+        // No new GameObject is created.
+        riceRenderer.sprite = newSprite;
+
+        // Save the new seasoning priority.
+        seasoningLevel = newLevel;
+    }
+
+
+    private void AddTopping(
+        DraggableIngredient ingredient,
+        PointerEventData eventData)
+    {
+        // Get the sprite of the dragged ingredient.
         Sprite sprite = ingredient.GetFoodSprite();
 
-        // Stop if the sprite or parent object is missing.
         if (sprite == null || addedIngredients == null)
             return;
 
-        // Create a new UI GameObject for the ingredient.
-        // Unlike the dragging icon, this one will remain.
+        // Create a new UI GameObject.
         GameObject newFood = new GameObject(
             sprite.name,
             typeof(RectTransform),
             typeof(Image)
         );
 
-        // Put the new food inside AddedIngredients.
-        newFood.transform.SetParent(addedIngredients, false);
+        // Place it inside AddedIngredients.
+        newFood.transform.SetParent(
+            addedIngredients, false
+        );
 
-        // Get its Image component.
+        // Assign the ingredient sprite.
         Image image = newFood.GetComponent<Image>();
-
-        // Display the food sprite.
         image.sprite = sprite;
-
-        // Maintain the original proportions of the image.
         image.preserveAspect = true;
 
-        // Prevent placed ingredients from blocking
-        // future mouse events on the rice.
+        // Prevent toppings from blocking future drops.
         image.raycastTarget = false;
 
-        // Get the RectTransform of the new food icon.
-        RectTransform rect = newFood.GetComponent<RectTransform>();
+        // Get the RectTransform.
+        RectTransform rect =
+            newFood.GetComponent<RectTransform>();
 
-        // Set the size of the ingredient on the rice.
+        // Set the size of the ingredient.
         rect.sizeDelta = new Vector2(
             ingredientSize,
             ingredientSize
         );
 
-        // Convert the mouse's screen position into
-        // a local position relative to AddedIngredients.
+        // Convert mouse position into UI coordinates.
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             addedIngredients,
             eventData.position,
@@ -102,13 +176,31 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
             out Vector2 localPosition
         );
 
-        // Set the anchor point to match the parent's pivot.
-        // This makes the local coordinates work correctly.
         rect.anchorMin = addedIngredients.pivot;
         rect.anchorMax = addedIngredients.pivot;
 
-        // Place the food exactly where the player
-        // released the mouse.
+        // Place the topping at the mouse position.
         rect.anchoredPosition = localPosition;
+    }
+
+    public void ResetRice()
+    {
+        // Change the rice sprite back to plain rice.
+        if (riceRenderer != null && ricePlain != null)
+        {
+            riceRenderer.sprite = ricePlain;
+        }
+
+        // Reset the seasoning priority to zero.
+        seasoningLevel = 0;
+
+        // Delete all the toppings on the rice.
+        if (addedIngredients != null)
+        {
+            foreach (Transform child in addedIngredients)
+            {
+                Destroy(child.gameObject);
+            }
+        }
     }
 }

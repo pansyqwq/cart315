@@ -3,6 +3,15 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
+
+// Define the different types of ingredients.
+public enum IngredientType
+{
+    Topping,
+    Miso,
+    SoySauce
+}
+
 // These three interfaces allow Unity to detect
 // when the player starts, continues, and ends dragging.
 public class DraggableIngredient : MonoBehaviour,
@@ -19,6 +28,11 @@ public class DraggableIngredient : MonoBehaviour,
 
     // Stores the temporary icon that follows the mouse.
     private RectTransform dragIcon;
+
+    // Determines how this ingredient behaves when dropped.
+    public IngredientType ingredientType = IngredientType.Topping;
+
+
 
 
     private void Awake()
