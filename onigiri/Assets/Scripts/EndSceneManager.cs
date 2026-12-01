@@ -29,6 +29,18 @@ public class EndSceneManager : MonoBehaviour
     public GameObject doneButton;
 
 
+    [Header("Eating Animation")]
+
+    public AudioSource eatingAudioSource;
+    public AudioClip eatingSound;
+
+    // Time it takes for the onigiri to leave the screen.
+    public float eatingDuration = 0.8f;
+
+    // Prevent the player from triggering eating twice.
+    private bool isEating = false;
+
+
     [Header("Animation Settings")]
 
     // How much bigger the finished onigiri becomes.
@@ -73,6 +85,22 @@ public class EndSceneManager : MonoBehaviour
         StartCoroutine(AnimateOnigiri());
     }
 
+    public void EatOnigiri()
+    {
+        // Only allow eating after finishing the onigiri.
+        if (!isFinished || isEating) return;
+
+        isEating = true;
+
+        // Hide the end button.
+        if (endButton != null)
+        {
+            endButton.SetActive(false);
+        }
+
+        // Start the eating animation.
+        StartCoroutine(AnimateEating());
+    }
 
     private IEnumerator AnimateOnigiri()
     {
@@ -225,4 +253,141 @@ public class EndSceneManager : MonoBehaviour
             yield return null;
         }
     }
+
+
+    // ========================================
+    //  Move onigiri off screen
+    // ========================================
+
+    private IEnumerator AnimateEating()
+    {
+        // Remember the current rice position.
+        Vector3 startPosition = riceBase.position;
+
+        // Get the distance between the rice and camera.
+        float depth = mainCamera.WorldToScreenPoint(
+            startPosition
+        ).z;
+
+        // Find a position outside the left side
+        // of the camera view.
+        Vector3 targetPosition =
+            mainCamera.ViewportToWorldPoint(
+                new Vector3(-0.6f, 0.5f, depth)
+            );
+
+        // Keep the original Y and Z positions.
+        // The onigiri should only move horizontally.
+        targetPosition.y = startPosition.y;
+        targetPosition.z = startPosition.z;
+
+
+        // Get the Canvas containing the toppings.
+        Canvas canvas =
+            addedIngredients.GetComponentInParent<Canvas>()
+            .rootCanvas;
+
+        Camera uiCamera =
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null
+            : canvas.worldCamera;
+
+
+        // Remember the original screen position of the rice.
+        Vector2 startRiceScreenPosition =
+            mainCamera.WorldToScreenPoint(startPosition);
+
+
+        // Remember every topping's position.
+        int toppingCount = addedIngredients.childCount;
+
+        RectTransform[] toppings =
+            new RectTransform[toppingCount];
+
+        Vector2[] toppingOffsets =
+            new Vector2[toppingCount];
+
+
+        for (int i = 0; i < toppingCount; i++)
+        {
+            toppings[i] =
+                addedIngredients.GetChild(i) as RectTransform;
+
+            Vector2 toppingScreenPosition =
+                RectTransformUtility.WorldToScreenPoint(
+                    uiCamera,
+                    toppings[i].position
+                );
+
+            // Remember each topping's position
+            // relative to the rice.
+            toppingOffsets[i] =
+                toppingScreenPosition - startRiceScreenPosition;
+        }
+
+
+        float elapsedTime = 0f;
+        float duration = Mathf.Max(0.01f, eatingDuration);
+
+        // Move the onigiri over multiple frames.
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float t = Mathf.Clamp01(
+                elapsedTime / duration
+            );
+
+            // Smooth movement.
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+
+            // Move the rice towards the left.
+            riceBase.position = Vector3.Lerp(
+                startPosition,
+                targetPosition,
+                smoothT
+            );
+
+            // Get the rice's updated screen position.
+            Vector2 riceScreenPosition =
+                mainCamera.WorldToScreenPoint(
+                    riceBase.position
+                );
+
+
+            // Move all the toppings with the rice.
+            for (int i = 0; i < toppingCount; i++)
+            {
+                Vector2 newScreenPosition =
+                    riceScreenPosition + toppingOffsets[i];
+
+                RectTransformUtility
+                    .ScreenPointToWorldPointInRectangle(
+                        addedIngredients,
+                        newScreenPosition,
+                        uiCamera,
+                        out Vector3 newPosition
+                    );
+
+                toppings[i].position = newPosition;
+            }
+
+            yield return null;
+        }
+
+
+        // Hide the entire onigiri after it leaves the screen.
+        riceBase.gameObject.SetActive(false);
+
+        // Hide all the UI toppings.
+        addedIngredients.gameObject.SetActive(false);
+
+
+        // Play the eating sound.
+        if (eatingAudioSource != null && eatingSound != null)
+        {
+            eatingAudioSource.PlayOneShot(eatingSound);
+        }
+    }
+
 }
