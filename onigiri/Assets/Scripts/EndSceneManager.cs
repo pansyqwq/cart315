@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class EndSceneManager : MonoBehaviour
 {
@@ -72,6 +73,16 @@ public class EndSceneManager : MonoBehaviour
 
     // Prevent the transition from running twice.
     private bool isFinished = false;
+
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+
+        // Unload the cooking scene and return to the menu.
+        SceneManager.LoadScene("StartScene", LoadSceneMode.Single);
+    }
+
 
     private void Start()
     {
