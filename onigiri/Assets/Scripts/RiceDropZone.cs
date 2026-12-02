@@ -288,5 +288,10 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
                 Destroy(child.gameObject);
             }
         }
+        // Reset mayo visibility.
+        if (mayoObject != null)
+        {
+            mayoObject.SetActive(false);
+        }
     }
 }

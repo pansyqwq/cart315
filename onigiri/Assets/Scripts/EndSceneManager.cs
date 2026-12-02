@@ -26,6 +26,20 @@ public class EndSceneManager : MonoBehaviour
     public TMP_Text dayText;
     public int currentDay = 1;
 
+    [Header("Reset Cooking")]
+
+    public RiceDropZone riceDropZone;
+
+    // Optional: Rainbow light effect.
+    public GameObject orbitLight;
+
+    // Time before starting the next day.
+    public float nextDayDelay = 1f;
+
+    // Remember the original rice position.
+    private Vector3 originalRicePosition;
+    private Vector3 originalRiceScale;
+
 
     [Header("Objects to Hide")]
 
@@ -59,7 +73,17 @@ public class EndSceneManager : MonoBehaviour
     // Prevent the transition from running twice.
     private bool isFinished = false;
 
+    private void Start()
+    {
+        originalRicePosition = riceBase.position;
+        originalRiceScale = riceBase.localScale;
 
+        // Initialize the day counter.
+        if (dayText != null)
+        {
+            dayText.text = "Day " + currentDay;
+        }
+    }
 
     // Advance to the next day
     private void NextDay()
@@ -120,6 +144,52 @@ public class EndSceneManager : MonoBehaviour
         StartCoroutine(AnimateEating());
     }
 
+    private void ResetCooking()// when the player enter a new day, reset everything 
+    {
+        // Reset the rice position and scale.
+        riceBase.position = originalRicePosition;
+        riceBase.localScale = originalRiceScale;
+
+        // Make the rice visible again.
+        riceBase.gameObject.SetActive(true);
+
+        // Make the ingredient container visible again.
+        addedIngredients.gameObject.SetActive(true);
+
+        // Reset rice appearance and remove toppings.
+        if (riceDropZone != null)
+        {
+            riceDropZone.ResetRice();
+        }
+
+        // Hide the seaweed wrap.
+        if (onigiriWrap != null)
+        {
+            onigiriWrap.SetActive(false);
+        }
+
+        // Hide the rainbow light.
+        if (orbitLight != null)
+        {
+            orbitLight.SetActive(false);
+        }
+
+        // Restore the cooking interface.
+        cuttingBoard.SetActive(true);
+        plate.SetActive(true);
+        ingredientGrid.SetActive(true);
+        doneButton.SetActive(true);
+
+        // Hide the Eat button.
+        if (endButton != null)
+        {
+            endButton.SetActive(false);
+        }
+
+        // Allow the player to cook and eat again.
+        isFinished = false;
+        isEating = false;
+    }
     private IEnumerator AnimateOnigiri()
     {
         // Remember the current position and size of the rice.
@@ -405,9 +475,11 @@ public class EndSceneManager : MonoBehaviour
         if (eatingAudioSource != null && eatingSound != null)
         {
             eatingAudioSource.PlayOneShot(eatingSound);
+            yield return new WaitForSeconds(eatingSound.length);
         }
 
         NextDay();// change to the next day
+        ResetCooking();
     }
 
 }
