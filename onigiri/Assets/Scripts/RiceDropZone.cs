@@ -293,5 +293,10 @@ public class RiceDropZone : MonoBehaviour, IDropHandler
         {
             mayoObject.SetActive(false);
         }
+
+        seasoningLevel = 0;//reset the numbers
+        riceCount = 0;
+
+        Debug.Log("Rice count reset to: " + riceCount);
     }
 }
