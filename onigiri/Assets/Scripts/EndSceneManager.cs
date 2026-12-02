@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using TMPro;
 
 public class EndSceneManager : MonoBehaviour
 {
@@ -19,6 +20,11 @@ public class EndSceneManager : MonoBehaviour
     public GameObject onigiriWrap;// the onigiri wrap
 	public GameObject halo;//the halo
     public GameObject endButton;
+
+    [Header("Day Counter")]
+
+    public TMP_Text dayText;
+    public int currentDay = 1;
 
 
     [Header("Objects to Hide")]
@@ -53,6 +59,18 @@ public class EndSceneManager : MonoBehaviour
     // Prevent the transition from running twice.
     private bool isFinished = false;
 
+
+
+    // Advance to the next day
+    private void NextDay()
+    {
+        currentDay++;
+
+        if (dayText != null)
+        {
+            dayText.text = "Day " + currentDay;
+        }
+    }
 
     // Called when the player clicks Done.
     public void FinishOnigiri()
@@ -388,6 +406,8 @@ public class EndSceneManager : MonoBehaviour
         {
             eatingAudioSource.PlayOneShot(eatingSound);
         }
+
+        NextDay();// change to the next day
     }
 
 }
